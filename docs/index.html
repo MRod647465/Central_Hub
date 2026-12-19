@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Hub</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e2e6ee; --accent:#2b5bd7; --bg:#f6f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:1rem 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+  header h1 { font-size:1.2rem; margin:0; }
+  header nav a { color:var(--accent); text-decoration:none; margin-left:1rem; font-size:0.95rem; }
+  main { max-width:1000px; margin:2rem auto; padding:0 1.5rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.2rem; display:flex; flex-direction:column; gap:0.5rem; }
+  .card h2 { font-size:1.05rem; margin:0; }
+  .card p { margin:0; color:var(--muted); font-size:0.92rem; line-height:1.45; flex:1; }
+  .badge { align-self:flex-start; font-size:0.75rem; padding:0.15rem 0.55rem; border-radius:999px; background:#e8f5ec; color:#1e7a3c; }
+  .badge.planned { background:#f1f2f5; color:#5b6475; }
+  .links { display:flex; gap:0.8rem; font-size:0.92rem; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a[aria-disabled] { color:#9aa3b2; pointer-events:none; }
+  footer { max-width:1000px; margin:2rem auto; padding:0 1.5rem 2rem; color:var(--muted); font-size:0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Central Hub</h1>
+  <nav><a href="https://github.com/MRod647465" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+<main>
+  <p style="color:var(--muted); margin-top:0">Everything I'm building, in one place.</p>
+  <div id="grid" class="grid"></div>
+</main>
+<footer>Personal project links. Financial content is for research only and is not investment advice.</footer>
+<script>
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+fetch("projects.json", { cache: "no-store" }).then(r => r.json()).then(projects => {
+  const grid = document.getElementById("grid");
+  projects.forEach(p => {
+    const card = el("div", undefined, "card");
+    card.appendChild(el("span", p.status, "badge" + (p.status === "Live" ? "" : " planned")));
+    card.appendChild(el("h2", p.title));
+    card.appendChild(el("p", p.description));
+    const links = el("div", undefined, "links");
+    const open = el("a", "Open", "");
+    if (p.url) { open.href = p.url; open.target = "_blank"; open.rel = "noopener"; } else { open.setAttribute("aria-disabled", "true"); }
+    const code = el("a", "Code", "");
+    if (p.repo) { code.href = p.repo; code.target = "_blank"; code.rel = "noopener"; } else { code.setAttribute("aria-disabled", "true"); }
+    links.appendChild(open); links.appendChild(code);
+    card.appendChild(links);
+    grid.appendChild(card);
+  });
+});
+</script>
+</body>
+</html>

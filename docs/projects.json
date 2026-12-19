@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Intrinsic Value Model",
+    "description": "Intrinsic value estimates for US-listed stocks from SEC filings: DCF, Graham, residual income, with a composite and a nightly refresh.",
+    "url": "https://mrod647465.github.io/INTRINSIC_Value_Model/",
+    "repo": "https://github.com/MRod647465/INTRINSIC_Value_Model",
+    "status": "Live"
+  },
+  {
+    "title": "BYU NIL Market Model",
+    "description": "Player market model for 2026-27: NIL and revenue-share prices by position, applied to BYU. Student project.",
+    "url": "https://mrod647465.github.io/byu-nil-model/",
+    "repo": "https://github.com/MRod647465/BYU-NIL-Model",
+    "status": "Live"
+  },
+  {
+    "title": "Congressional Trades Dashboard",
+    "description": "Who in Congress is trading, and the price and volume of those stocks. In progress.",
+    "url": "",
+    "repo": "",
+    "status": "Planned"
+  }
+]
