@@ -22,6 +22,7 @@
   .links a { color:var(--accent); text-decoration:none; }
   .links a[aria-disabled] { color:#9aa3b2; pointer-events:none; }
   footer { max-width:1000px; margin:2rem auto; padding:0 1.5rem 2rem; color:var(--muted); font-size:0.85rem; }
+  .thumb { display:block; width:calc(100% + 0px); aspect-ratio:400/160; object-fit:cover; border-radius:10px; margin-bottom:0.8rem; }
 </style>
 </head>
 <body>
@@ -40,6 +41,7 @@ fetch("projects.json", { cache: "no-store" }).then(r => r.json()).then(projects 
   const grid = document.getElementById("grid");
   projects.forEach(p => {
     const card = el("div", undefined, "card");
+    if (p.image) { const img = el("img", undefined, "thumb"); img.src = p.image; img.alt = ""; img.loading = "lazy"; card.appendChild(img); }
     card.appendChild(el("span", p.status, "badge" + (p.status === "Live" ? "" : " planned")));
     card.appendChild(el("h2", p.title));
     card.appendChild(el("p", p.description));
