@@ -17,10 +17,10 @@
   },
   {
     "title": "Congressional Trades Dashboard",
-    "description": "Who in Congress is trading, and the price and volume of those stocks. In progress.",
-    "url": "",
-    "repo": "",
-    "status": "Planned",
+    "description": "Who in Congress is trading, with trade-date prices and volumes. Data refreshes every 6 hours; the free price tier covers the last ~100 trading days.",
+    "url": "https://mrod647465.github.io/Congressional_Trading/",
+    "repo": "https://github.com/MRod647465/Congressional_Trading",
+    "status": "Live",
     "image": "img/congress.svg"
   }
 ]
